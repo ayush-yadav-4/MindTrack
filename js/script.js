@@ -10,7 +10,7 @@
  * IMPORTANT: Do NOT use an Expo build-details page URL here.
  */
 const APK_DOWNLOAD_URL =
-  "https://github.com/ayush-yadav-4/MindTrack/releases/download/v1/application-0e5f962b-5fa2-4f74-99e3-ec6492785e02.apk";
+  "https://github.com/ayush-yadav-4/MindTrack/releases/download/v2/application-99cd9325-72da-4470-a3ff-90c7293c9537.apk";
 
 /**
  * GOOGLE SHEETS FEEDBACK CONFIGURATION

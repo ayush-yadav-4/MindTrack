@@ -2770,27 +2770,58 @@ button {
   }
 
   .feedback-card {
-    padding: 24px 16px;
-    border-radius: 20px;
+    width: 100%;
+    padding: 20px 14px;
+    border-radius: 18px;
+    overflow: hidden;
   }
 
   .feedback-form {
-    gap: 18px;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
   }
 
   .form-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: 100%;
+  }
+
+  .form-field {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
   }
 
   /* 16px font-size prevents automatic zoom on iOS Safari */
   .form-input {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     font-size: 1rem;
-    padding: 12px 13px;
+    padding: 11px 12px;
+  }
+
+  .form-select {
+    padding-right: 36px;
+    text-overflow: ellipsis;
   }
 
   .star-rating {
-    padding: 8px 12px;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .star-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .star-rating__text {
+    font-size: 0.78125rem;
   }
 
   .feedback-form__actions {
@@ -2800,15 +2831,53 @@ button {
 
   .feedback-submit {
     width: 100%;
+    max-width: 100%;
   }
 
   .feedback-privacy-note {
     text-align: center;
   }
 
+  .dashboard-stage {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hero__grid > *,
+  .feature-panel > *,
+  .offline-card > *,
+  .about-grid > *,
+  .footer__top > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .section,
+  .footer {
+    overflow-x: hidden;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  .ui-window,
+  .phone-frame,
+  .about-brand-card,
+  .offline-card,
   .download-box {
-    padding: 32px 18px;
-    border-radius: 20px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .phone-frame {
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .download-box {
+    padding: 28px 16px;
+    border-radius: 18px;
   }
 
   .download-box__desc {
@@ -2818,7 +2887,10 @@ button {
 
   .btn--xl {
     width: 100%;
-    padding: 15px 16px;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 14px 14px;
     font-size: 0.9375rem;
     gap: 8px;
     white-space: normal;
