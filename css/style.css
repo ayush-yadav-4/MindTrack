@@ -126,7 +126,7 @@ button {
 /* Skip link for keyboard navigation */
 .skip-link {
   position: fixed;
-  top: -100px;
+  top: 16px;
   left: 16px;
   z-index: 200;
   padding: 10px 16px;
@@ -135,11 +135,16 @@ button {
   color: #ffffff;
   font-weight: 600;
   font-size: 0.875rem;
-  transition: top var(--transition-fast);
+  transform: translateY(-220%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
 .skip-link:focus {
-  top: 16px;
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ==================== UTILITIES ==================== */
@@ -184,6 +189,8 @@ button {
 .eyebrow {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 8px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -899,6 +906,9 @@ button {
 /* ==================== SECTIONS ==================== */
 .section {
   padding-block: 96px;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 .section--light {
@@ -1840,6 +1850,10 @@ button {
   margin-bottom: 22px;
 }
 
+.about-brand-card__top > div {
+  min-width: 0;
+}
+
 .about-brand-card__logo {
   width: 48px;
   height: 48px;
@@ -2541,12 +2555,17 @@ button {
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 1024px) {
   .hero__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 44px;
   }
 
   .hero__content {
     max-width: 660px;
+    min-width: 0;
+  }
+
+  .hero__visual {
+    min-width: 0;
   }
 
   .dashboard-stage {
@@ -2560,8 +2579,13 @@ button {
 
   .offline-card,
   .about-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+
+  .offline-card > *,
+  .about-grid > * {
+    min-width: 0;
   }
 
   .offline-card {
@@ -2571,7 +2595,7 @@ button {
 
 @media (max-width: 900px) {
   .feature-panel {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     padding: 30px;
   }
@@ -2587,11 +2611,11 @@ button {
   }
 
   .features-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .steps-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .steps-grid::before {
@@ -2599,33 +2623,56 @@ button {
   }
 
   .footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
+  }
+
+  .footer__top > * {
+    min-width: 0;
   }
 }
 
 @media (max-width: 768px) {
+  .hero__bg-glow {
+    left: 0;
+    right: 0;
+  }
+
   /* Convert floating hero cards into a clean grid below the dashboard on tablet & mobile */
   .dashboard-stage {
     padding: 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+    width: 100%;
+    max-width: 100%;
   }
 
   .mock-dashboard {
     grid-column: 1 / -1;
     padding: 20px;
+    min-width: 0;
   }
 
   .float-card {
     position: static;
     width: auto;
+    min-width: 0;
     animation: none;
   }
 
   .feedback-card {
-    padding: 32px 24px;
+    width: 100%;
+    max-width: 100%;
+    padding: 28px 22px;
+    border-radius: 22px;
+    overflow: hidden;
+  }
+
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    width: 100%;
   }
 }
 
@@ -2639,26 +2686,35 @@ button {
   }
 
   .section {
-    padding-block: 60px;
+    padding-block: 56px;
   }
 
   .section-header {
-    margin-bottom: 36px;
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 6.8vw, 2.25rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.96875rem;
   }
 
   .hero {
-    padding-top: calc(var(--nav-height) + 34px);
-    padding-bottom: 64px;
+    padding-top: calc(var(--nav-height) + 28px);
+    padding-bottom: 56px;
   }
 
   .eyebrow--dark {
-    font-size: 0.6875rem;
+    font-size: 0.65625rem;
+    letter-spacing: 0.07em;
     padding: 5px 12px;
     line-height: 1.4;
   }
 
   .hero__title {
-    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    font-size: clamp(1.8rem, 7.5vw, 2.45rem);
     margin-bottom: 16px;
   }
 
@@ -2675,13 +2731,18 @@ button {
 
   .hero__actions .btn {
     width: 100%;
+    max-width: 100%;
     white-space: normal;
     text-align: center;
   }
 
   .hero__meta {
-    gap: 8px;
+    gap: 8px 14px;
     font-size: 0.8125rem;
+  }
+
+  .dashboard-stage {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .mock-dashboard {
@@ -2689,8 +2750,12 @@ button {
     border-radius: 18px;
   }
 
+  .mock-mini-schedule {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .feature-slider {
-    gap: 20px;
+    gap: 18px;
   }
 
   .feature-tabs-bar {
@@ -2699,14 +2764,21 @@ button {
     gap: 12px;
   }
 
+  /* 2x2 segmented tab grid across all phones: all 4 tabs visible with zero overflow */
   .feature-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: 100%;
-    justify-content: space-between;
+    border-radius: 18px;
+    overflow-x: visible;
+    padding: 6px;
+    gap: 6px;
   }
 
   .feature-tab {
-    flex: 1 1 auto;
-    padding: 10px 12px;
+    width: 100%;
+    border-radius: 12px;
+    padding: 10px 10px;
     font-size: 0.84375rem;
     gap: 6px;
   }
@@ -2731,8 +2803,11 @@ button {
   }
 
   .ui-window {
+    width: 100%;
+    max-width: 100%;
     padding: 14px;
     border-radius: 14px;
+    overflow: hidden;
   }
 
   .ui-window__bar {
@@ -2743,55 +2818,64 @@ button {
   .step-card,
   .benefit-card {
     padding: 22px 18px;
+    min-width: 0;
   }
 
   .benefits-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
 
   .offline-card {
-    padding: 24px 18px;
+    width: 100%;
+    max-width: 100%;
+    padding: 24px 16px;
     border-radius: 20px;
     gap: 28px;
+    overflow: hidden;
   }
 
   .offline-list li {
     font-size: 0.875rem;
   }
 
+  .phone-frame {
+    width: 100%;
+    max-width: 270px;
+    margin-inline: auto;
+  }
+
   .about-brand-card {
-    padding: 22px 18px;
+    width: 100%;
+    max-width: 100%;
+    padding: 22px 16px;
     border-radius: 20px;
+    overflow: hidden;
   }
 
   .about-brand-card__footer {
     flex-wrap: wrap;
+    gap: 8px;
   }
 
   .feedback-card {
     width: 100%;
-    padding: 20px 14px;
-    border-radius: 18px;
+    max-width: 100%;
+    padding: 22px 16px;
+    border-radius: 20px;
     overflow: hidden;
   }
 
   .feedback-form {
-    gap: 16px;
     width: 100%;
     min-width: 0;
-  }
-
-  .form-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    width: 100%;
+    gap: 16px;
   }
 
   .form-field {
     width: 100%;
-    min-width: 0;
     max-width: 100%;
+    min-width: 0;
   }
 
   /* 16px font-size prevents automatic zoom on iOS Safari */
@@ -2800,7 +2884,7 @@ button {
     max-width: 100%;
     min-width: 0;
     font-size: 1rem;
-    padding: 11px 12px;
+    padding: 12px 13px;
   }
 
   .form-select {
@@ -2811,94 +2895,78 @@ button {
   .star-rating {
     width: 100%;
     max-width: 100%;
-    padding: 8px 10px;
+    padding: 7px 11px;
     gap: 8px;
+    flex-wrap: nowrap;
   }
 
   .star-btn {
     width: 32px;
     height: 32px;
+    flex-shrink: 0;
   }
 
   .star-rating__text {
     font-size: 0.78125rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .feedback-form__actions {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
   }
 
   .feedback-submit {
     width: 100%;
     max-width: 100%;
+    justify-content: center;
+    white-space: normal;
   }
 
   .feedback-privacy-note {
     text-align: center;
   }
 
-  .dashboard-stage {
-    grid-template-columns: minmax(0, 1fr);
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .hero__grid > *,
-  .feature-panel > *,
-  .offline-card > *,
-  .about-grid > *,
-  .footer__top > * {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .section,
-  .footer {
-    overflow-x: hidden;
-    overflow-x: clip;
-    max-width: 100%;
-  }
-
-  .ui-window,
-  .phone-frame,
-  .about-brand-card,
-  .offline-card,
   .download-box {
     width: 100%;
     max-width: 100%;
-    overflow: hidden;
-  }
-
-  .phone-frame {
-    max-width: 280px;
-    margin-inline: auto;
-  }
-
-  .download-box {
     padding: 28px 16px;
-    border-radius: 18px;
+    border-radius: 20px;
+    overflow: hidden;
   }
 
   .download-box__desc {
     font-size: 0.96875rem;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
 
   .btn--xl {
     width: 100%;
     max-width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 14px 14px;
-    font-size: 0.9375rem;
+    padding: 14px 16px;
+    font-size: 0.90625rem;
     gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
     white-space: normal;
     text-align: center;
   }
 
+  .download-btn > .icon--lg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .download-btn .btn__arrow {
+    display: none;
+  }
+
   .footer {
     padding: 48px 0 28px;
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .footer__links {
@@ -2914,35 +2982,23 @@ button {
   }
 }
 
-@media (max-width: 520px) {
-  /* 2x2 segmented tab grid on narrow phones: all 4 tabs visible at once with zero overflow */
-  .feature-tabs {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-radius: 18px;
-    overflow-x: visible;
-    padding: 6px;
-    gap: 6px;
-  }
-
-  .feature-tab {
-    width: 100%;
-    border-radius: 12px;
-    padding: 10px 8px;
-  }
-}
-
 @media (max-width: 420px) {
-  .dashboard-stage {
-    grid-template-columns: 1fr;
+  .navbar__inner {
+    gap: 12px;
+  }
+
+  .eyebrow--dark {
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+    padding: 5px 10px;
+  }
+
+  .meta-divider {
+    display: none;
   }
 
   .mock-dashboard__header {
     flex-wrap: wrap;
-  }
-
-  .mock-mini-schedule {
-    grid-template-columns: 1fr;
   }
 
   .ui-task {
@@ -2978,11 +3034,41 @@ button {
   }
 
   .phone-frame {
-    max-width: 250px;
+    max-width: 248px;
+  }
+
+  .feedback-card {
+    padding: 18px 13px;
+    border-radius: 18px;
+  }
+
+  .star-rating {
+    padding: 6px 9px;
+    gap: 6px;
+  }
+
+  .star-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .star-btn .icon--md {
+    width: 17px;
+    height: 17px;
+  }
+
+  .star-rating__text {
+    font-size: 0.75rem;
+  }
+
+  .btn--xl {
+    font-size: 0.84375rem;
+    padding: 13px 12px;
+    gap: 6px;
   }
 
   .footer__links {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

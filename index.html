@@ -114,7 +114,8 @@
           </p>
 
           <div class="hero__actions">
-            <a href="#download" class="btn btn--primary btn--lg" data-apk-download
+            <a href="https://github.com/ayush-yadav-4/MindTrack/releases/download/v2/application-99cd9325-72da-4470-a3ff-90c7293c9537.apk"
+              class="btn btn--primary btn--lg" data-apk-download download rel="noopener noreferrer"
               aria-label="Download MINDTRACK for Android APK">
               <svg class="icon icon--md" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
@@ -1054,8 +1055,9 @@
           </p>
 
           <div class="download-box__action">
-            <a href="#download" class="btn btn--primary btn--xl download-btn" id="primary-download-btn"
-              data-apk-download aria-label="Download MINDTRACK for Android APK">
+            <a href="https://github.com/ayush-yadav-4/MindTrack/releases/download/v2/application-99cd9325-72da-4470-a3ff-90c7293c9537.apk"
+              class="btn btn--primary btn--xl download-btn" id="primary-download-btn"
+              data-apk-download download rel="noopener noreferrer" aria-label="Download MINDTRACK for Android APK">
               <svg class="icon icon--lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z" />
@@ -1082,151 +1084,153 @@
 
     <!-- ==================== FEEDBACK SECTION ==================== -->
     <section class="section section--muted" id="feedback" aria-labelledby="feedback-heading">
-    <div class="container">
-      <div class="section-header reveal">
-        <p class="eyebrow">SHARE YOUR THOUGHTS</p>
-        <h2 class="section-title" id="feedback-heading">Help Us Make MINDTRACK Better</h2>
-        <p class="section-subtitle">
-          Your feedback helps us improve MINDTRACK. Tell us what you like, what could be better, or what features you
-          would love to see.
-        </p>
-      </div>
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">SHARE YOUR THOUGHTS</p>
+          <h2 class="section-title" id="feedback-heading">Help Us Make MINDTRACK Better</h2>
+          <p class="section-subtitle">
+            Your feedback helps us improve MINDTRACK. Tell us what you like, what could be better, or what features you
+            would love to see.
+          </p>
+        </div>
 
-      <div class="feedback-card reveal">
-        <form class="feedback-form" id="feedback-form" novalidate>
-          <!-- Honeypot field for spam reduction (visually hidden) -->
-          <div class="sr-honeypot" aria-hidden="true">
-            <label for="feedback-website">Website</label>
-            <input type="text" id="feedback-website" name="website" tabindex="-1" autocomplete="off" />
-          </div>
-
-          <div class="form-grid">
-            <!-- Name (Optional) -->
-            <div class="form-field">
-              <label class="form-label" for="feedback-name">
-                Name <span class="form-optional">(optional)</span>
-              </label>
-              <input type="text" id="feedback-name" name="name" class="form-input" placeholder="Your name"
-                maxlength="100" autocomplete="name" />
+        <div class="feedback-card reveal">
+          <form class="feedback-form" id="feedback-form" novalidate>
+            <!-- Honeypot field for spam reduction (visually hidden) -->
+            <div class="sr-honeypot" aria-hidden="true">
+              <label for="feedback-website">Website</label>
+              <input type="text" id="feedback-website" name="website" tabindex="-1" autocomplete="off" />
             </div>
 
-            <!-- Email (Optional) -->
-            <div class="form-field">
-              <label class="form-label" for="feedback-email">
-                Email <span class="form-optional">(optional)</span>
-              </label>
-              <input type="email" id="feedback-email" name="email" class="form-input" placeholder="you@example.com"
-                maxlength="160" autocomplete="email" aria-describedby="feedback-email-error" />
-              <p class="form-error" id="feedback-email-error" role="alert" hidden></p>
-            </div>
-          </div>
+            <div class="form-grid">
+              <!-- Name (Optional) -->
+              <div class="form-field">
+                <label class="form-label" for="feedback-name">
+                  Name <span class="form-optional">(optional)</span>
+                </label>
+                <input type="text" id="feedback-name" name="name" class="form-input" placeholder="Your name"
+                  maxlength="100" autocomplete="name" />
+              </div>
 
-          <div class="form-grid">
-            <!-- Feedback Type (Required) -->
-            <div class="form-field">
-              <label class="form-label" for="feedback-type">
-                Feedback type <span class="form-required" aria-hidden="true">*</span>
-              </label>
-              <select id="feedback-type" name="feedbackType" class="form-input form-select" required
-                aria-required="true" aria-describedby="feedback-type-error">
-                <option value="" selected disabled>Select feedback type</option>
-                <option value="General Feedback">General Feedback</option>
-                <option value="Bug Report">Bug Report</option>
-                <option value="Feature Request">Feature Request</option>
-                <option value="UI/UX Suggestion">UI/UX Suggestion</option>
-                <option value="Other">Other</option>
-              </select>
-              <p class="form-error" id="feedback-type-error" role="alert" hidden></p>
-            </div>
-
-            <!-- Rating (Optional 1-5 stars) -->
-            <div class="form-field">
-              <span class="form-label" id="rating-label">
-                Rating <span class="form-optional">(optional)</span>
-              </span>
-              <div class="star-rating" role="radiogroup" aria-labelledby="rating-label">
-                <div class="star-rating__stars" id="star-rating-stars">
-                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="1 star"
-                    data-star="1">
-                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon
-                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  </button>
-                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="2 stars"
-                    data-star="2">
-                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon
-                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  </button>
-                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="3 stars"
-                    data-star="3">
-                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon
-                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  </button>
-                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="4 stars"
-                    data-star="4">
-                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon
-                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  </button>
-                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="5 stars"
-                    data-star="5">
-                    <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon
-                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                    </svg>
-                  </button>
-                </div>
-                <span class="star-rating__text" id="rating-text">Not rated</span>
-                <input type="hidden" id="feedback-rating" name="rating" value="" />
+              <!-- Email (Optional) -->
+              <div class="form-field">
+                <label class="form-label" for="feedback-email">
+                  Email <span class="form-optional">(optional)</span>
+                </label>
+                <input type="email" id="feedback-email" name="email" class="form-input" placeholder="you@example.com"
+                  maxlength="160" autocomplete="email" aria-describedby="feedback-email-error" />
+                <p class="form-error" id="feedback-email-error" role="alert" hidden></p>
               </div>
             </div>
-          </div>
 
-          <!-- Feedback Message (Required) -->
-          <div class="form-field">
-            <div class="form-label-row">
-              <label class="form-label" for="feedback-message">
-                Feedback message <span class="form-required" aria-hidden="true">*</span>
-              </label>
-              <span class="char-counter" id="feedback-char-count" aria-live="polite">0 / 2,000</span>
+            <div class="form-grid">
+              <!-- Feedback Type (Required) -->
+              <div class="form-field">
+                <label class="form-label" for="feedback-type">
+                  Feedback type <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <select id="feedback-type" name="feedbackType" class="form-input form-select" required
+                  aria-required="true" aria-describedby="feedback-type-error">
+                  <option value="" selected disabled>Select feedback type</option>
+                  <option value="General Feedback">General Feedback</option>
+                  <option value="Bug Report">Bug Report</option>
+                  <option value="Feature Request">Feature Request</option>
+                  <option value="UI/UX Suggestion">UI/UX Suggestion</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p class="form-error" id="feedback-type-error" role="alert" hidden></p>
+              </div>
+
+              <!-- Rating (Optional 1-5 stars) -->
+              <div class="form-field">
+                <span class="form-label" id="rating-label">
+                  Rating <span class="form-optional">(optional)</span>
+                </span>
+                <div class="star-rating" role="radiogroup" aria-labelledby="rating-label">
+                  <div class="star-rating__stars" id="star-rating-stars">
+                    <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="1 star"
+                      data-star="1">
+                      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                    </button>
+                    <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="2 stars"
+                      data-star="2">
+                      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                    </button>
+                    <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="3 stars"
+                      data-star="3">
+                      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                    </button>
+                    <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="4 stars"
+                      data-star="4">
+                      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                    </button>
+                    <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="5 stars"
+                      data-star="5">
+                      <svg class="icon icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon
+                          points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                      </svg>
+                    </button>
+                  </div>
+                  <span class="star-rating__text" id="rating-text">Not rated</span>
+                  <input type="hidden" id="feedback-rating" name="rating" value="" />
+                </div>
+              </div>
             </div>
-            <textarea id="feedback-message" name="message" class="form-input form-textarea" rows="5" maxlength="2000"
-              required aria-required="true"
-              placeholder="Share what you enjoy, report an issue, or suggest a feature for MINDTRACK..."
-              aria-describedby="feedback-message-error"></textarea>
-            <p class="form-error" id="feedback-message-error" role="alert" hidden></p>
-          </div>
 
-          <!-- Status / Feedback Banner -->
-          <div class="feedback-status" id="feedback-status" role="status" aria-live="polite" hidden></div>
+            <!-- Feedback Message (Required) -->
+            <div class="form-field">
+              <div class="form-label-row">
+                <label class="form-label" for="feedback-message">
+                  Feedback message <span class="form-required" aria-hidden="true">*</span>
+                </label>
+                <span class="char-counter" id="feedback-char-count" aria-live="polite">0 / 2,000</span>
+              </div>
+              <textarea id="feedback-message" name="message" class="form-input form-textarea" rows="5" maxlength="2000"
+                required aria-required="true"
+                placeholder="Share what you enjoy, report an issue, or suggest a feature for MINDTRACK..."
+                aria-describedby="feedback-message-error"></textarea>
+              <p class="form-error" id="feedback-message-error" role="alert" hidden></p>
+            </div>
 
-          <div class="feedback-form__actions">
-            <button type="submit" class="btn btn--primary btn--lg feedback-submit" id="feedback-submit-btn">
-              <span class="feedback-submit__text">Submit Feedback</span>
-              <svg class="icon icon--sm feedback-submit__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="22" y1="2" x2="11" y2="13" />
-                <polygon points="22 2 15 22 11 13 2 9 22 2" />
-              </svg>
-            </button>
-            <p class="feedback-privacy-note">No account or email required.</p>
-          </div>
-        </form>
+            <!-- Status / Feedback Banner -->
+            <div class="feedback-status" id="feedback-status" role="status" aria-live="polite" hidden></div>
+
+            <div class="feedback-form__actions">
+              <button type="submit" class="btn btn--primary btn--lg feedback-submit" id="feedback-submit-btn">
+                <span class="feedback-submit__text">Submit Feedback</span>
+                <svg class="icon icon--sm feedback-submit__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <p class="feedback-privacy-note">No account or email required.</p>
+            </div>
+          </form>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
   </main>
+
+
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="footer">
